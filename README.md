@@ -81,10 +81,18 @@ cd portal-gim
 
 ### 3. Instalasi Dependencies
 
-Pastikan Anda sudah menginstal [Node.js](https://nodejs.org/). Kemudian jalankan:
+Pastikan Anda sudah menginstal [Node.js](https://nodejs.org/). Project ini menggunakan **Tailwind CSS v4** dengan integrasi **Vite**.
+
+Untuk menginstal semua library yang dibutuhkan (termasuk Vite), jalankan:
 
 ```bash
 npm install
+```
+
+Atau jika Anda membangun dari awal, instalasi utamanya adalah:
+
+```bash
+npm install tailwindcss @tailwindcss/vite
 ```
 
 ### 4. Jalankan Server Pengembangan
