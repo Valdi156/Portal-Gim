@@ -1,4 +1,4 @@
-import './style.css'
+// import './style.css' - Moved to direct link in HTML for faster loading
 import javascriptLogo from './javascript.svg'
 import viteLogo from '/vite.svg'
 import { setupCounter } from './counter.js'
