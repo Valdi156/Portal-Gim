@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Laporkan Masalah - Portal Gim Esemkasa</title>
+    <link rel="icon" type="image/png" href="/images/logo 1.png">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/include.js"></script>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        html, body { background-color: #090A0A; }
+    </style>
+</head>
+<body class="bg-[#090A0A] font-sans text-white antialiased min-h-screen flex flex-col">
+    <div id="navbar-placeholder"></div>
+
+    <main class="grow mx-auto px-6 md:px-12 lg:px-20 xl:px-32 py-16 md:py-24 max-w-[1600px] w-full">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-purple-600/10 border border-purple-600/20 mb-6">
+                    <i class='bx bx-bug text-purple-500'></i>
+                    <span class="text-xs font-bold text-purple-500 uppercase tracking-widest text-glow">Bug Report</span>
+                </div>
+                <h1 class="text-4xl md:text-5xl lg:text-7xl font-black text-white uppercase tracking-tighter mb-6 leading-tight">
+                    Laporkan <span class="text-purple-600">Masalah / Bug</span>
+                </h1>
+                <p class="text-gray-400 text-lg md:text-xl leading-relaxed max-w-2xl mx-auto">
+                    Bantu kami menjadikan Portal Gim Esemkasa lebih baik dengan melaporkan kendala yang kamu temukan.
+                </p>
+            </div>
+
+            <!-- Pre-Form Guide -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+                <div class="p-8 rounded-[2rem] bg-white/[0.03] border border-white/5 hover:border-purple-600/30 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-600/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+                        <i class='bx bx-search-alt text-2xl text-purple-500'></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">1. Temukan Bug</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Identifikasi masalah atau error yang terjadi saat bermain gim atau browsing.</p>
+                </div>
+                <div class="p-8 rounded-[2rem] bg-white/[0.03] border border-white/5 hover:border-purple-600/30 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-600/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+                        <i class='bx bx-camera text-2xl text-purple-500'></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">2. Ambil Bukti</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Ambil screenshot atau rekam layar jika memungkinkan untuk mempermudah perbaikan.</p>
+                </div>
+                <div class="p-8 rounded-[2rem] bg-white/[0.03] border border-white/5 hover:border-purple-600/30 transition-all group">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-600/10 flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+                        <i class='bx bx-paper-plane text-2xl text-purple-500'></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">3. Kirim Laporan</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Lengkapi formulir di bawah dengan detail masalah dan lampirkan bukti yang ada.</p>
+                </div>
+            </div>
+
+            <div class="p-8 md:p-12 rounded-[2.5rem] bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
+                <h2 class="text-2xl font-bold mb-8 flex items-center gap-3">
+                    <i class='bx bx-edit-alt text-purple-600'></i> Formulir Laporan
+                </h2>
+
+                <form class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="space-y-4 relative" x-data="{ 
+                            open: false, 
+                            selected: '', 
+                            options: [
+                                { value: 'game-bug', label: 'Gim Tidak Bisa Dimainkan' },
+                                { value: 'website-issue', label: 'Masalah Tampilan Website' },
+                                { value: 'asset-missing', label: 'Gambar/Aset Hilang' },
+                                { value: 'other', label: 'Lainnya' }
+                            ] 
+                        }">
+                            <label class="block mb-2 text-xs font-black uppercase tracking-widest text-gray-500 ml-1">Jenis Masalah</label>
+                            
+                            <!-- Custom Select Trigger -->
+                            <div class="relative">
+                                <button type="button" @click="open = !open" @click.away="open = false"
+                                    class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-left text-white focus:outline-none focus:ring-2 focus:ring-purple-600 focus:bg-white/10 transition-all flex items-center justify-between">
+                                    <span x-text="selected ? options.find(o => o.value === selected).label : 'Pilih Jenis Masalah'" :class="!selected && 'text-gray-500'"></span>
+                                    <i class='bx bx-chevron-down text-2xl transition-transform duration-300' :class="open && 'rotate-180'"></i>
+                                </button>
+
+                                <!-- Hidden Input for Form -->
+                                <input type="hidden" name="jenis_masalah" :value="selected">
+
+                                <!-- Custom Options List -->
+                                <div x-show="open" 
+                                    x-transition:enter="transition ease-out duration-200"
+                                    x-transition:enter-start="opacity-0 scale-95 translate-y-[-10px]"
+                                    x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                                    x-transition:leave="transition ease-in duration-100"
+                                    x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                                    x-transition:leave-end="opacity-0 scale-95 translate-y-[-10px]"
+                                    class="absolute z-50 w-full mt-3 bg-[#0D0D0D] border border-white/10 rounded-2xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.5)] backdrop-blur-xl">
+                                    <div class="p-2 max-h-60 overflow-y-auto custom-scrollbar-purple">
+                                        <template x-for="option in options" :key="option.value">
+                                            <div @click="selected = option.value; open = false"
+                                                class="px-5 py-3 rounded-xl cursor-pointer transition-all flex items-center justify-between group hover:bg-white/5"
+                                                :class="selected === option.value ? 'bg-purple-600/20 text-purple-400' : 'text-gray-300 hover:text-white'">
+                                                <span x-text="option.label" class="font-medium"></span>
+                                                <i x-show="selected === option.value" class='bx bx-check text-xl'></i>
+                                            </div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+                            <style>
+                                .custom-scrollbar-purple::-webkit-scrollbar { width: 5px; }
+                                .custom-scrollbar-purple::-webkit-scrollbar-track { background: transparent; }
+                                .custom-scrollbar-purple::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 10px; }
+                                .custom-scrollbar-purple::-webkit-scrollbar-thumb:hover { background: rgba(168,85,247,0.4); }
+                            </style>
+                        </div>
+                        <div class="space-y-4">
+                            <label class="block mb-2 text-xs font-black uppercase tracking-widest text-gray-500 ml-1">Nama Gim (Opsional)</label>
+                            <input type="text" placeholder="Gim yang bermasalah" class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-white focus:outline-none focus:ring-2 focus:ring-purple-600 focus:bg-white/10 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-gray-500 ml-1">Deskripsi Masalah</label>
+                        <textarea rows="5" placeholder="Jelaskan secara detail apa yang terjadi..." class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-white focus:outline-none focus:ring-2 focus:ring-purple-600 focus:bg-white/10 transition-all resize-none"></textarea>
+                    </div>
+
+                    <div class="space-y-4">
+                        <label class="block mb-2 text-xs font-black uppercase tracking-widest text-gray-500 ml-1">Screenshot / Bukti (Link)</label>
+                        <input type="url" placeholder="Paste link gambar (Imgur, Gdrive, dll)" class="w-full bg-white/5 border border-white/10 rounded-2xl py-4 px-6 text-white focus:outline-none focus:ring-2 focus:ring-purple-600 focus:bg-white/10 transition-all">
+                    </div>
+
+                    <div class="pt-4">
+                        <button type="submit" class="w-full py-6 bg-purple-600 hover:bg-purple-700 text-white rounded-3xl font-black text-xl transition-all transform hover:scale-[1.02] active:scale-100 hover:shadow-[0_20px_50px_rgba(147,51,234,0.3)] flex items-center justify-center gap-2">
+                            Kirim Laporan <i class='bx bx-paper-plane'></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="mt-12 flex items-start gap-4 p-6 rounded-2xl bg-white/5 border border-white/10">
+                <i class='bx bx-info-circle text-2xl text-purple-500 mt-1'></i>
+                <p class="text-gray-400 text-sm leading-relaxed">
+                    Terima kasih atas kontribusimu! Laporan kamu akan kami tinjau segera untuk diperbaiki. Jika masalahnya mendesak, silakan hubungi admin via WhatsApp.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <div id="footer-placeholder"></div>
+</body>
+</html>

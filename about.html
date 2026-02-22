@@ -30,194 +30,170 @@
     <!-- End Navbar -->
 
     <main class="grow mx-auto px-6 md:px-12 lg:px-20 xl:px-32 py-16 md:py-24 max-w-[1600px] w-full overflow-hidden">
-        <!-- Hero Section -->
-        <div class="flex flex-col md:flex-row items-center gap-12 lg:gap-24">
-
+        
+        <!-- 1. Hero Section -->
+        <div class="flex flex-col-reverse md:flex-row items-center gap-12 lg:gap-24 mb-32">
             <!-- LEFT CONTENT -->
             <div class="flex flex-col items-center md:items-start text-center md:text-left w-full md:w-[50%]">
-
                 <!-- Badge -->
-                <div class="relative mb-6">
+                <div class="relative mb-8">
                     <div class="absolute inset-0 bg-purple-600/30 blur-2xl rounded-full"></div>
-                    <div
-                        class="relative w-16 h-16 md:w-20 md:h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center backdrop-blur-md">
+                    <div class="relative w-16 h-16 md:w-20 md:h-20 bg-white/5 border border-white/10 rounded-full flex items-center justify-center backdrop-blur-md">
                         <img src="/images/logo 1.png" alt="Portal Game" class="w-10 md:w-12">
                     </div>
                 </div>
-
                 <!-- Title -->
-                <h1 class="text-white text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-4">
-                    PORTAL <span class="text-purple-600">GAME</span> ESEMKASA
+                <h1 class="text-white text-4xl md:text-5xl lg:text-7xl font-black leading-tight mb-6 uppercase tracking-tighter">
+                    PORTAL <span class="text-purple-600">GIM</span> ESEMKASA
                 </h1>
-
                 <!-- Description -->
-                <p class="text-gray-400 text-base md:text-lg max-w-md leading-relaxed mb-8">
-                    We provide the tools, resources, and guidance you need to unlock your full potential.
-                    Join us to empower sustainable growth and achieve long-term success.
+                <p class="text-gray-400 text-base md:text-xl max-w-xl leading-relaxed mb-10">
+                    We provide the tools, resources, and guidance you need to unlock your full potential. With innovative solutions, reliable support, and opportunities to expand, we aim to empower you to achieve sustainable growth and long-term success.
                 </p>
-
                 <!-- Buttons -->
-                <div class="flex flex-col sm:flex-row gap-4">
-                    <a href="#"
-                        class="px-8 py-3 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-bold transition shadow-lg shadow-purple-900/40">
-                        Get Started
+                <div class="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+                    <a href="allgame.html" class="px-10 py-4 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-bold transition-all shadow-lg shadow-purple-900/40 text-center">
+                        Get Started Now
                     </a>
-                    <a href="allgame.html"
-                        class="px-8 py-3 rounded-full border border-white/20 text-white hover:border-purple-600 transition">
-                        View Games
+                    <a href="allgame.html" class="px-10 py-4 rounded-full border-2 border-white/10 text-white hover:border-purple-600 transition-all text-center">
+                        View More Games
                     </a>
                 </div>
             </div>
-
             <!-- RIGHT IMAGE -->
             <div class="relative w-full md:w-[50%] flex justify-center md:justify-end">
+                <div class="absolute top-1/2 right-0 -translate-y-1/2 w-[520px] h-[520px] bg-purple-600/25 blur-[160px] rounded-full -z-10"></div>
+                <img src="/images/hero.png" alt="Portal Game Illustration" class="w-full max-w-xs md:max-w-sm lg:max-w-md">
+            </div>
+        </div>
 
-                <!-- Glow -->
-                <div
-                    class="absolute top-1/2 right-0 -translate-y-1/2 w-[520px] h-[520px] bg-purple-600/25 blur-[160px] rounded-full -z-10">
+        <!-- 2. CEO Section -->
+        <div class="flex flex-col md:flex-row items-center gap-16 lg:gap-32 mb-40">
+            <div class="w-full md:w-1/2">
+                <div class="relative">
+                    <!-- Glow effect -->
+                    <div class="absolute -inset-4 bg-purple-600/20 blur-3xl opacity-50 -z-10"></div>
+                    <!-- Custom Shaped Image -->
+                    <img src="/images/ceo.jpg" alt="CEO" 
+                        class="w-full aspect-[4/5] object-cover rounded-[3rem] rounded-tr-[15rem] rounded-bl-[15rem]">
+                </div>
+            </div>
+            <div class="w-full md:w-1/2 text-center md:text-left">
+                <h2 class="text-3xl md:text-5xl lg:text-6xl font-black text-white uppercase tracking-tighter mb-8">
+                    PORTAL <span class="text-purple-600">GIM</span> ESEMKASA
+                </h2>
+                <p class="text-gray-400 text-lg md:text-xl leading-relaxed mb-10">
+                    Help MSMEs build a strong digital presence. From product management to sales strategies, we are here to help your business grow faster. Help MSMEs build a strong digital presence. From product management to sales strategies, we are here to help your business grow faster. Help MSMEs build a strong digital presence.
+                </p>
+                <a href="allgame.html" class="inline-block px-10 py-4 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-bold transition shadow-lg shadow-purple-900/40">
+                    Get Started Now
+                </a>
+            </div>
+        </div>
+
+        <div class="text-center mb-40">
+            <h2 class="text-3xl md:text-5xl lg:text-7xl font-black text-white uppercase tracking-tighter mb-16">
+                OUR <span class="text-purple-600">WEB DEVELOPER</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 max-w-6xl mx-auto px-4" style="perspective: 2000px;">
+                <!-- Member 1: Alvin -->
+                <div x-data="{ rotateX: 0, rotateY: 0 }" 
+                    @mousemove="
+                        const card = $el.getBoundingClientRect();
+                        const x = $event.clientX - card.left;
+                        const y = $event.clientY - card.top;
+                        const centerX = card.width / 2;
+                        const centerY = card.height / 2;
+                        rotateX = ((y - centerY) / centerY) * -15; 
+                        rotateY = ((x - centerX) / centerX) * 15;
+                    "
+                    @mouseleave="rotateX = 0; rotateY = 0"
+                    :style="`transform: rotateX(${rotateX}deg) rotateY(${rotateY}deg); transition: ${rotateX === 0 ? 'all 0.5s ease' : 'none'}`"
+                    class="group relative aspect-[3/4] rounded-[3rem] overflow-hidden bg-white/5 border border-white/10 transition-all duration-500 hover:border-purple-600/50 hover:shadow-[0_30px_60px_rgba(147,51,234,0.3)] transform-gpu preserve-3d">
+                    
+                    <img src="/images/Kimchi.jpg" alt="Alvin" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    
+                    <!-- Hover Content Overlay -->
+                    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/90 to-transparent flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-all duration-500 ease-out z-10">
+                        <h3 class="text-3xl font-black text-white uppercase tracking-tighter mb-1 transform group-hover:translate-z-10">Alvin</h3>
+                        <p class="text-purple-500 font-bold text-sm uppercase tracking-widest">UI/UX Designer</p>
+                    </div>
+
+                    <!-- Inner Glow Effect -->
+                    <div class="absolute inset-0 border-[12px] border-white/0 group-hover:border-white/5 transition-all duration-700 rounded-[3rem] pointer-events-none"></div>
                 </div>
 
-                <!-- Illustration -->
-                <img src="/images/hero.png" alt="Portal Game Illustration"
-                    class="w-full max-w-lg md:max-w-xl translate-x-6 md:translate-x-12">
-            </div>
+                <!-- Member 2: Vivaldi -->
+                <div x-data="{ rotateX: 0, rotateY: 0 }" 
+                    @mousemove="
+                        const card = $el.getBoundingClientRect();
+                        const x = $event.clientX - card.left;
+                        const y = $event.clientY - card.top;
+                        const centerX = card.width / 2;
+                        const centerY = card.height / 2;
+                        rotateX = ((y - centerY) / centerY) * -15; 
+                        rotateY = ((x - centerX) / centerX) * 15;
+                    "
+                    @mouseleave="rotateX = 0; rotateY = 0"
+                    :style="`transform: rotateX(${rotateX}deg) rotateY(${rotateY}deg); transition: ${rotateX === 0 ? 'all 0.5s ease' : 'none'}`"
+                    class="group relative aspect-[3/4] rounded-[3rem] overflow-hidden bg-white/5 border border-white/10 transition-all duration-500 hover:border-purple-600/50 hover:shadow-[0_30px_60px_rgba(147,51,234,0.3)] transform-gpu preserve-3d">
+                    
+                    <img src="/images/Kimchi.jpg" alt="Vivaldi" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    
+                    <!-- Hover Content Overlay -->
+                    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/90 to-transparent flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-all duration-500 ease-out z-10">
+                        <h3 class="text-3xl font-black text-white uppercase tracking-tighter mb-1 transform group-hover:translate-z-10">Vivaldi</h3>
+                        <p class="text-purple-500 font-bold text-sm uppercase tracking-widest">UI/UX Designer</p>
+                    </div>
 
+                    <!-- Inner Glow Effect -->
+                    <div class="absolute inset-0 border-[12px] border-white/0 group-hover:border-white/5 transition-all duration-700 rounded-[3rem] pointer-events-none"></div>
+                </div>
+
+                <!-- Member 3: Reza -->
+                <div x-data="{ rotateX: 0, rotateY: 0 }" 
+                    @mousemove="
+                        const card = $el.getBoundingClientRect();
+                        const x = $event.clientX - card.left;
+                        const y = $event.clientY - card.top;
+                        const centerX = card.width / 2;
+                        const centerY = card.height / 2;
+                        rotateX = ((y - centerY) / centerY) * -15; 
+                        rotateY = ((x - centerX) / centerX) * 15;
+                    "
+                    @mouseleave="rotateX = 0; rotateY = 0"
+                    :style="`transform: rotateX(${rotateX}deg) rotateY(${rotateY}deg); transition: ${rotateX === 0 ? 'all 0.5s ease' : 'none'}`"
+                    class="group relative aspect-[3/4] rounded-[3rem] overflow-hidden bg-white/5 border border-white/10 transition-all duration-500 hover:border-purple-600/50 hover:shadow-[0_30px_60px_rgba(147,51,234,0.3)] transform-gpu preserve-3d">
+                    
+                    <img src="/images/Kimchi.jpg" alt="Reza" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700">
+                    
+                    <!-- Hover Content Overlay -->
+                    <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black via-black/90 to-transparent flex flex-col justify-end p-8 translate-y-full group-hover:translate-y-0 transition-all duration-500 ease-out z-10">
+                        <h3 class="text-3xl font-black text-white uppercase tracking-tighter mb-1 transform group-hover:translate-z-10">Reza</h3>
+                        <p class="text-purple-500 font-bold text-sm uppercase tracking-widest">Frontend Developer</p>
+                    </div>
+
+                    <!-- Inner Glow Effect -->
+                    <div class="absolute inset-0 border-[12px] border-white/0 group-hover:border-white/5 transition-all duration-700 rounded-[3rem] pointer-events-none"></div>
+                </div>
+            </div>
+        </div>
+
+
+
+        <!-- 5. Final CTA Section -->
+        <div class="text-center py-20 px-6 max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-6xl lg:text-7xl font-black text-white uppercase tracking-tighter mb-8">
+                PORTAL <span class="text-purple-600">GIM</span> ESEMKASA
+            </h2>
+            <p class="text-gray-400 text-lg md:text-xl leading-relaxed mb-12">
+                We provide the tools, resources, and guidance you need to unlock your full potential. With innovative solutions, reliable support, and opportunities to expand, we aim to empower you to achieve sustainable growth and long-term success.
+            </p>
+            <a href="allgame.html" class="inline-block px-12 py-5 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-black text-xl transition-all shadow-[0_15px_40px_rgba(147,51,234,0.4)]">
+                Get Started Now
+            </a>
         </div>
     </main>
-
-    <section class="max-w-[1600px] mx-auto grid md:grid-cols-2 gap-12 px-6 md:px-12 lg:px-20 xl:px-32 py-16 items-center">
-        <div class="flex justify-center md:justify-start">
-            <img src="/images/Kimchi.jpg" alt="About Us"
-                class="w-full max-w-sm rounded-2xl shadow-lg shadow-purple-500/10 object-cover">
-        </div>
-        <div>
-            <h2 class="text-white text-3xl md:text-5xl font-bold leading-tight mb-6">
-                PORTAL <span class="text-purple-600">GAME</span> ESEMKASA
-            </h2>
-            <p class="text-gray-400 text-base md:text-lg leading-relaxed mb-8">
-                Help MSMEs build a strong digital presence. From product management to sales strategies, we are here to
-                help your business grow faster. Help MSMEs build a strong digital presence. From product management to
-                sales strategies, we are here to help your business grow faster. Help MSMEs build a strong digital
-                presence.
-            </p>
-            <a href="#"
-                class="inline-block px-8 py-3 rounded-full bg-purple-600 hover:bg-purple-700 text-white font-bold transition shadow-lg shadow-purple-900/40">
-                More About Us
-            </a>
-        </div>
-    </section>
-
-    <!-- Image Slider Section (from Welcome Page) -->
-    <section class="max-w-[1600px] mx-auto px-6 md:px-12 lg:px-20 xl:px-32 pb-24 mt-8" x-data="{ 
-        activeSlide: 0, 
-        isHovered: false,
-        slides: [
-            { image: '/images/slider/selamat_datang.png', title: 'Selamat Datang', category: 'Portal Gim • Esemkasa' }, 
-            { image: '/images/slider/Recepic QuestCoff.jpeg', title: 'Recipe Quest Coff', category: 'Racing • Neo' }, 
-            { image: '/images/slider/The Murari.jpeg', title: 'Murari', category: 'Puzzle • Adventure' }
-        ],
-        timer: null,    
-        next() { this.activeSlide = this.activeSlide === this.slides.length - 1 ? 0 : this.activeSlide + 1 },
-        prev() { this.activeSlide = this.activeSlide === 0 ? this.slides.length - 1 : this.activeSlide - 1 },
-        startTimer() { this.timer = setInterval(() => { if(!this.isHovered) this.next() }, 5000) },
-        stopTimer() { clearInterval(this.timer) }
-    }" x-init="startTimer()" @mouseenter="isHovered = true" @mouseleave="isHovered = false"
-        @keydown.window="if($event.key === 'ArrowRight') next(); if($event.key === 'ArrowLeft') prev()">
-        <!-- Main Slide Display -->
-        <div
-            class="relative w-full aspect-video md:aspect-21/8 rounded-4xl overflow-hidden shadow-[0_32px_64px_rgba(0,0,0,0.6)] border border-white/5 group">
-            <div class="flex h-full transition-transform duration-1000 cubic-bezier(0.4, 0, 0.2, 1)"
-                :style="'transform: translateX(-' + (activeSlide * 100) + '%)'">
-                <template x-for="(slide, index) in slides" :key="index">
-                    <a href="detail_game.html" class="shrink-0 w-full h-full relative overflow-hidden block">
-                        <!-- Background Image with Zoom Effect -->
-                        <img :src="slide.image" alt="Game Screenshot"
-                            class="w-full h-full transition-transform duration-2000 ease-out"
-                            :class="[activeSlide === index ? 'scale-110' : 'scale-100', index === 0 ? 'object-fill' : 'object-cover']">
-
-                        <!-- Premium Gradient Overlay -->
-                        <div class="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent"></div>
-
-                        <!-- Content Overlay -->
-                        <div class="absolute bottom-8 left-8 md:bottom-12 md:left-12 transition-all duration-700 delay-300"
-                            :class="activeSlide === index ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'">
-                            <div class="bg-black/30 backdrop-blur-sm p-4 md:p-6 rounded-2xl border border-white/10">
-                                <p class="text-purple-500 font-black text-[10px] md:text-xs uppercase tracking-[0.3em] mb-1 drop-shadow-lg"
-                                    x-text="slide.category"></p>
-                                <h2 class="text-2xl md:text-3xl lg:text-4xl font-black text-white tracking-tighter drop-shadow-2xl"
-                                    x-text="slide.title"></h2>
-                            </div>
-                        </div>
-                    </a>
-                </template>
-            </div>
-
-            <!-- Elegant Navigation Arrows -->
-            <div class="absolute inset-0 flex items-center justify-between px-6 pointer-events-none">
-                <button @click="prev()"
-                    class="pointer-events-auto p-3 bg-black/20 backdrop-blur-md border border-white/10 hover:bg-purple-600 hover:border-purple-600 rounded-2xl text-white opacity-0 group-hover:opacity-100 -translate-x-4 group-hover:translate-x-0 transition-all duration-300">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7">
-                        </path>
-                    </svg>
-                </button>
-                <button @click="next()"
-                    class="pointer-events-auto p-3 bg-black/20 backdrop-blur-md border border-white/10 hover:bg-purple-600 hover:border-purple-600 rounded-2xl text-white opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all duration-300">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"></path>
-                    </svg>
-                </button>
-            </div>
-
-            <!-- Auto-play Progress Bar -->
-            <div class="absolute bottom-0 left-0 h-1 bg-purple-600/50 transition-all duration-5000 linear"
-                :style="'width: ' + (activeSlide + 1) * (100 / slides.length) + '%'"></div>
-        </div>
-
-        <!-- Pagination -->
-        <div class="flex justify-center mt-8 gap-4">
-            <template x-for="(slide, index) in slides" :key="index">
-                <button @click="activeSlide = index" class="h-2 rounded-full transition-all duration-500"
-                    :class="activeSlide === index ? 'w-12 bg-purple-600 shadow-[0_0_15px_rgba(147,51,234,0.6)]' : 'w-2 bg-white/10 hover:bg-white/30'">
-                </button>
-            </template>
-        </div>
-    </section>
-
-    <div class="flex flex-col items-center px-6 py-20 text-center">
-        <div class="flex items-center gap-4 mb-4">
-            <span class="w-12 h-1 bg-purple-600"></span>
-            <p class="text-purple-600 font-bold uppercase tracking-widest text-sm">
-                Connect With Us
-            </p>
-            <span class="w-12 h-1 bg-purple-600"></span>
-        </div>
-
-        <h2 class="text-white font-bold text-3xl md:text-5xl mt-2 leading-tight">
-            Interested in working with us?<br class="hidden md:block">
-            Let's build something amazing.
-        </h2>
-
-        <p class="text-gray-400 text-lg mt-6 max-w-2xl leading-relaxed">
-            Reach out to us through our social media channels! Our team at <strong>UI Stellar Studio</strong> is ready
-            to help you transform your digital ideas into reality.
-        </p>
-
-        <div class="flex flex-wrap justify-center gap-8 mt-12">
-            <a href="https://wa.me/6282229569749?text=Halo%20kak%20saya%20ingin%20Membuat%20website%20dengan%20UI%20Stellar%20Studio"
-                target="_blank" class="text-white hover:text-green-500 hover:scale-125 transition-all duration-300">
-                <i class="bx bxl-whatsapp text-4xl"></i>
-            </a>
-            <a href="https://www.instagram.com/uistellar?igsh=ajdvZHJ2dXFmZ3Jv" target="_blank"
-                class="text-white hover:text-pink-500 hover:scale-125 transition-all duration-300">
-                <i class='bx bxl-instagram text-4xl'></i>
-            </a>
-            <a href="https://www.linkedin.com/company/105322251/admin/dashboard/" target="_blank"
-                class="text-white hover:text-blue-500 hover:scale-125 transition-all duration-300">
-                <i class='bx bxl-linkedin-square text-4xl'></i>
-            </a>
-        </div>
-    </div>
 
     <!-- Footer (Dynamic) -->
     <div id="footer-placeholder"></div>
